@@ -2,8 +2,8 @@
 .bottom-nav {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  background: #ffffff;
-  border-top: 1px solid #e2e8f0;
+  background: var(--nf-surface);
+  border-top: 1px solid var(--nf-border);
   padding: 8px 4px;
   padding-bottom: max(8px, var(--ion-safe-area-bottom, 0px));
 }
@@ -16,7 +16,7 @@ a {
   gap: 5px;
   padding: 7px 2px;
   text-decoration: none;
-  color: #64748b;
+  color: var(--nf-muted);
   font-size: 10px;
   font-weight: 500;
   border-radius: 12px;
@@ -33,8 +33,8 @@ a {
   }
 
   &.active {
-    color: #2563eb;
-    background: #eff6ff;
+    color: var(--nf-accent);
+    background: var(--nf-accent-light);
     font-weight: 700;
   }
 }

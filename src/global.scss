@@ -34,22 +34,23 @@
 
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
-@import '@ionic/angular/css/palettes/dark.system.css';
+// @import '@ionic/angular/css/palettes/dark.system.css';
+
 
 
 
 :root {
-  --nf-background: var(--nf-background);
+  --nf-background: #f4f6fa;
   --nf-surface: #ffffff;
-  --nf-text: 	var(--nf-text);
-  --nf-muted: var(--nf-muted);
-  --nf-secondary: var(--nf-secondary);
-  --nf-border: var(--nf-border);
-  --nf-chip: var(--nf-chip);
+  --nf-text: #172b4d;
+  --nf-muted: #64748b;
+  --nf-secondary: #475569;
+  --nf-border: #e2e8f0;
+  --nf-chip: #e5eaf2;
   --nf-accent: #2563eb;
-  --nf-accent-light: var(--nf-accent-light);
-  --nf-danger: var(--nf-danger);
-  --nf-danger-background: var(--nf-danger-background);
+  --nf-accent-light: #eff6ff;
+  --nf-danger: #b91c1c;
+  --nf-danger-background: #fee2e2;
 
   --ion-background-color: var(--nf-background);
   --ion-text-color: var(--nf-text);
@@ -64,7 +65,7 @@
   --nf-text: #f1f5f9;
   --nf-muted: #94a3b8;
   --nf-secondary: #cbd5e1;
-  --nf-border: var(--nf-secondary);
+  --nf-border: #334155;
   --nf-chip: #263449;
   --nf-accent: #93c5fd;
   --nf-accent-light: #243b53;
@@ -73,3 +74,4 @@
 
   color-scheme: dark;
 }
+

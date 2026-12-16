@@ -1,13 +1,13 @@
 
 ion-toolbar {
-  --background: #ffffff;
-  --color: #172b4d;
+  --background: var(--nf-surface);
+  --color: var(--nf-text);
   --min-height: 64px;
 }
 
 ion-content {
-  --background: #f4f6fa;
-  --color: #172b4d;
+  --background: var(--nf-background);
+  --color: var(--nf-text);
 }
 
 .logo {
@@ -16,7 +16,7 @@ ion-content {
   letter-spacing: -1px;
 
   span {
-    color: #2563eb;
+    color: var(--nf-accent);
   }
 }
 
@@ -33,7 +33,7 @@ ion-content {
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 1.5px;
-    color: #2563eb;
+    color: var(--nf-accent);
   }
 
   h1 {
@@ -44,7 +44,7 @@ ion-content {
   }
 
   p {
-    color: #64748b;
+    color: var(--nf-muted);
     font-size: 14px;
     margin: 0;
   }
@@ -66,8 +66,8 @@ ion-content {
   flex-shrink: 0;
   padding: 11px 18px;
   border-radius: 24px;
-  background: #e5eaf2;
-  color: #475569;
+  background: var(--nf-chip);
+  color: var(--nf-secondary);
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
@@ -98,8 +98,8 @@ ion-content {
 
 .news-card {
   overflow: hidden;
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
+  background: var(--nf-surface);
+  border: 1px solid var(--nf-border);
   border-radius: 18px;
   margin-bottom: 18px;
   box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
@@ -116,7 +116,7 @@ ion-content {
   padding: 16px;
 
   h2 {
-    color: #172b4d;
+    color: var(--nf-text);
     font-size: 20px;
     line-height: 1.4;
     font-weight: 700;
@@ -125,15 +125,15 @@ ion-content {
   }
 
   p {
-    color: #64748b;
+    color: var(--nf-muted);
     font-size: 14px;
     line-height: 1.6;
   }
 
   ion-button {
     --border-radius: 10px;
-    --color: #2563eb;
-    --border-color: #2563eb;
+    --color: var(--nf-accent);
+    --border-color: var(--nf-accent);
     margin-top: 18px;
     text-transform: none;
   }
@@ -145,14 +145,14 @@ ion-content {
   gap: 8px;
   justify-content: space-between;
   align-items: center;
-  color: #64748b;
+  color: var(--nf-muted);
   font-size: 11px;
 }
 
 .source {
-  color: #2563eb;
+  color: var(--nf-accent);
   font-weight: 700;
-  background: #eff6ff;
+  background: var(--nf-accent-light);
   border-radius: 6px;
   padding: 5px 8px;
 }
@@ -160,15 +160,15 @@ ion-content {
 .state-message {
   text-align: center;
   padding: 40px 16px;
-  color: #64748b;
+  color: var(--nf-muted);
 
   h3 {
-    color: #172b4d;
+    color: var(--nf-text);
     font-weight: 700;
   }
 
   ion-spinner {
-    color: #2563eb;
+    color: var(--nf-accent);
     width: 36px;
     height: 36px;
   }

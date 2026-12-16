@@ -1,13 +1,13 @@
 
 ion-toolbar {
-  --background: #ffffff;
-  --color: #172b4d;
+  --background: var(--nf-surface);
+  --color: var(--nf-text);
   --min-height: 64px;
 }
 
 ion-content {
-  --background: #f4f6fa;
-  --color: #172b4d;
+  --background: var(--nf-background);
+  --color: var(--nf-text);
 }
 
 .favorites-container {
@@ -24,7 +24,7 @@ h1 {
 }
 
 .subtitle {
-  color: #64748b;
+  color: var(--nf-muted);
   font-size: 14px;
   margin-bottom: 24px;
 }
@@ -33,8 +33,8 @@ h1 {
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
+  background: var(--nf-surface);
+  border: 1px solid var(--nf-border);
   border-radius: 16px;
   padding: 12px;
   margin-bottom: 14px;
@@ -62,13 +62,13 @@ h1 {
 }
 
 .source {
-  color: #2563eb;
+  color: var(--nf-accent);
   font-size: 11px;
   font-weight: 700;
 }
 
 .date {
-  color: #64748b;
+  color: var(--nf-muted);
   font-size: 11px;
 }
 
@@ -86,12 +86,12 @@ h1 {
 .empty-state {
   text-align: center;
   padding: 50px 16px;
-  color: #64748b;
+  color: var(--nf-muted);
 
   h2 {
     font-size: 21px;
     font-weight: 700;
-    color: #172b4d;
+    color: var(--nf-text);
   }
 
   p {

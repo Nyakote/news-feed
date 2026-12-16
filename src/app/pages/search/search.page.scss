@@ -1,13 +1,13 @@
 
 ion-toolbar {
-  --background: #ffffff;
-  --color: #172b4d;
+  --background: var(--nf-surface);
+  --color: var(--nf-text);
   --min-height: 64px;
 }
 
 ion-content {
-  --background: #f4f6fa;
-  --color: #172b4d;
+  --background: var(--nf-background);
+  --color: var(--nf-text);
 }
 
 .search-container {
@@ -32,9 +32,9 @@ h1 {
     width: 100%;
     min-width: 0;
     padding: 13px;
-    background: #ffffff;
-    color: #172b4d;
-    border: 1px solid #e2e8f0;
+    background: var(--nf-surface);
+    color: var(--nf-text);
+    border: 1px solid var(--nf-border);
     border-radius: 12px;
     font-size: 14px;
     outline-color: #2563eb;
@@ -56,8 +56,8 @@ h1 {
   margin: 16px 0 24px;
 
   button {
-    background: #e5eaf2;
-    color: #475569;
+    background: var(--nf-chip);
+    color: var(--nf-secondary);
     padding: 9px 14px;
     border-radius: 20px;
     font-size: 12px;
@@ -67,7 +67,7 @@ h1 {
 
 .results-count {
   font-size: 13px;
-  color: #64748b;
+  color: var(--nf-muted);
   margin-bottom: 16px;
 }
 
@@ -76,8 +76,8 @@ h1 {
   gap: 12px;
   padding: 12px;
   margin-bottom: 14px;
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
+  background: var(--nf-surface);
+  border: 1px solid var(--nf-border);
   border-radius: 16px;
 
   img {
@@ -102,8 +102,8 @@ h1 {
   }
 
   ion-button {
-    --color: #2563eb;
-    --border-color: #2563eb;
+    --color: var(--nf-accent);
+    --border-color: var(--nf-accent);
     --border-radius: 8px;
     font-size: 11px;
     text-transform: none;
@@ -113,23 +113,23 @@ h1 {
 .source {
   font-size: 11px;
   font-weight: 700;
-  color: #2563eb;
+  color: var(--nf-accent);
 }
 
 .date {
   font-size: 11px;
-  color: #64748b;
+  color: var(--nf-muted);
 }
 
 .state-message {
   text-align: center;
   padding: 40px 12px;
-  color: #64748b;
+  color: var(--nf-muted);
 
   h2 {
     font-size: 20px;
     font-weight: 700;
-    color: #172b4d;
+    color: var(--nf-text);
   }
 
   p {
@@ -138,6 +138,6 @@ h1 {
   }
 
   &.error {
-    color: #b91c1c;
+    color: var(--nf-danger);
   }
 }
