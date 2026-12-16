@@ -66,11 +66,13 @@ export class SearchPage {
 
       this.articles.set(results);
       this.searched.set(true);
-    } catch {
-      this.error.set(
-        'Не вдалося виконати пошук. Перевірте підключення.',
-      );
-    } finally {
+    } catch (error) {
+  this.error.set(
+    error instanceof Error
+      ? error.message
+      : 'Виникла невідома помилка.',
+  );
+} finally {
       this.loading.set(false);
     }
   }

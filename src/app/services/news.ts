@@ -1,12 +1,17 @@
 
 import { Injectable } from '@angular/core';
+import { Capacitor, CapacitorHttp } from '@capacitor/core';
+import { Network } from '@capacitor/network';
+
 import { Article, NewsResponse } from '../models/article.model';
 
 @Injectable({
   providedIn: 'root',
 })
 export class NewsService {
-  private readonly apiUrl = '/api/news';
+  private readonly apiUrl = Capacitor.isNativePlatform()
+    ? 'http://127.0.0.1:3000/api/news'
+    : '/api/news';
 
   async getNews(category = ''): Promise<Article[]> {
     const params = new URLSearchParams();
@@ -29,24 +34,69 @@ export class NewsService {
   private async requestNews(
     params: URLSearchParams,
   ): Promise<Article[]> {
-    const response = await fetch(
-      `${this.apiUrl}?${params.toString()}`,
-      {
-        signal: AbortSignal.timeout(20000),
-      },
-    );
+    const network = await Network.getStatus();
 
-    const data = await response.json();
+    if (!network.connected) {
+      throw new Error('Відсутнє інтернет-з’єднання.');
+    }
 
-    if (!response.ok || data.status !== 'ok') {
+    const url = `${this.apiUrl}?${params.toString()}`;
+
+    let data: NewsResponse;
+    let status: number;
+
+    try {
+      if (Capacitor.isNativePlatform()) {
+        const response = await CapacitorHttp.get({
+          url,
+          connectTimeout: 10000,
+          readTimeout: 20000,
+          responseType: 'json',
+        });
+
+        status = response.status;
+        data = response.data;
+      } else {
+        const response = await fetch(url, {
+          signal: AbortSignal.timeout(20000),
+        });
+
+        status = response.status;
+        data = await response.json();
+      }
+    } catch {
+      const currentNetwork = await Network.getStatus()
+        .catch(() => null);
+
+      if (currentNetwork?.connected === false) {
+        throw new Error('Інтернет-з’єднання втрачено.');
+      }
+
       throw new Error(
-        data.message || 'Помилка завантаження новин',
+        'Не вдалося з’єднатися із сервером новин.',
       );
     }
 
-    const result = data as NewsResponse;
+    if (status === 429) {
+      throw new Error(
+        'Перевищено ліміт запитів. Спробуйте пізніше.',
+      );
+    }
 
-    return result.articles
+    if (status === 401 || status === 403) {
+      throw new Error('Помилка авторизації NewsAPI.');
+    }
+
+    if (
+      status < 200 ||
+      status >= 300 ||
+      data.status !== 'ok' ||
+      !Array.isArray(data.articles)
+    ) {
+      throw new Error('Помилка завантаження новин.');
+    }
+
+    return data.articles
       .filter(
         (article) =>
           article.title &&

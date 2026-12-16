@@ -74,11 +74,13 @@ export class HomePage implements OnInit {
       );
 
       this.articles.set(articles);
-    } catch {
-      this.error.set(
-        'Не вдалося завантажити новини. Перевірте підключення до інтернету та роботу сервера.',
-      );
-    } finally {
+   } catch (error) {
+  this.error.set(
+    error instanceof Error
+      ? error.message
+      : 'Виникла невідома помилка.',
+  );
+} finally {
       this.loading.set(false);
     }
   }
