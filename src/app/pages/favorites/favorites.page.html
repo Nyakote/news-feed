@@ -1,0 +1,95 @@
+
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-title>Обране</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <main class="favorites-container">
+    <h1>Збережені новини</h1>
+
+    <p class="subtitle">
+      Кількість збережених: {{ articles().length }}
+    </p>
+
+    @if (error()) {
+      <div class="empty-state">
+        <p>{{ error() }}</p>
+        <ion-button (click)="loadFavorites()">
+          Спробувати ще раз
+        </ion-button>
+      </div>
+    }
+
+    @if (loading()) {
+      <div class="empty-state">
+        <ion-spinner name="crescent"></ion-spinner>
+      </div>
+    } @else if (!error() && articles().length === 0) {
+      <div class="empty-state">
+        <div class="empty-icon">☆</div>
+
+        <h2>Поки що тут порожньо</h2>
+
+        <p>
+          Зберігайте цікаві новини, щоб повернутися
+          до них пізніше.
+        </p>
+
+        <ion-button (click)="goHome()">
+          Перейти до новин
+        </ion-button>
+      </div>
+    }
+
+    @for (article of articles(); track article.url) {
+      <article class="saved-card">
+        @if (article.urlToImage) {
+          <img
+            [src]="article.urlToImage"
+            [alt]="article.title"
+            loading="lazy"
+            (error)="hideBrokenImage($event)"
+          />
+        }
+
+        <div class="card-body">
+          <span class="source">
+            {{ article.source.name }}
+          </span>
+
+          <h2>{{ article.title }}</h2>
+
+          <p class="date">
+            {{ article.publishedAt | date: 'dd.MM.yyyy HH:mm' }}
+          </p>
+
+          <div class="actions">
+            <ion-button
+              fill="outline"
+              size="small"
+              (click)="openArticle(article)"
+            >
+              Детальніше
+            </ion-button>
+
+            <ion-button
+              fill="clear"
+              color="danger"
+              size="small"
+              [disabled]="favoritesService.busy()"
+              (click)="removeArticle(article)"
+            >
+              Видалити
+            </ion-button>
+          </div>
+        </div>
+      </article>
+    }
+  </main>
+</ion-content>
+
+<ion-footer class="ion-no-border">
+  <app-bottom-nav></app-bottom-nav>
+</ion-footer>

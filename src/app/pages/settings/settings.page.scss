@@ -1,0 +1,100 @@
+
+ion-toolbar {
+  --background: var(--nf-surface);
+  --color: var(--nf-text);
+  --min-height: 64px;
+}
+
+ion-content {
+  --background: var(--nf-background);
+  --color: var(--nf-text);
+}
+
+.settings-container {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 20px 16px 40px;
+}
+
+h1 {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.7px;
+  margin: 8px 0 24px;
+}
+
+.settings-card {
+  background: var(--nf-surface);
+  border: 1px solid var(--nf-border);
+  border-radius: 18px;
+  padding: 20px;
+  margin-bottom: 18px;
+
+  h2 {
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--nf-text);
+    margin: 0 0 10px;
+  }
+
+  p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--nf-muted);
+  }
+}
+
+.theme-options {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.theme-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 24px 12px;
+  background: var(--nf-background);
+  color: var(--nf-text);
+  border: 2px solid var(--nf-border);
+  border-radius: 14px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+
+  &.active {
+    background: var(--nf-accent-light);
+    color: var(--nf-accent);
+    border-color: var(--nf-accent);
+  }
+}
+
+.theme-icon {
+  font-size: 32px;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--nf-border);
+  color: var(--nf-muted);
+  font-size: 13px;
+
+  strong {
+    color: var(--nf-text);
+  }
+}
+
+.about-text {
+  margin: 18px 0 0;
+}
+
+.settings-card .error {
+  color: var(--nf-danger);
+}

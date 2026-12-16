@@ -1,0 +1,78 @@
+
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-title>Налаштування</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <main class="settings-container">
+    <h1>Налаштування</h1>
+
+    <section class="settings-card">
+      <h2>Зовнішній вигляд</h2>
+      <p>Оберіть зручну для вас тему.</p>
+
+      <div class="theme-options">
+        <button
+          class="theme-option"
+          [class.active]="themeService.theme() === 'light'"
+          [attr.aria-pressed]="themeService.theme() === 'light'"
+          [disabled]="themeService.busy()"
+          (click)="changeTheme('light')"
+        >
+          <span class="theme-icon">☀</span>
+          <span>Світла</span>
+        </button>
+
+        <button
+          class="theme-option"
+          [class.active]="themeService.theme() === 'dark'"
+          [attr.aria-pressed]="themeService.theme() === 'dark'"
+          [disabled]="themeService.busy()"
+          (click)="changeTheme('dark')"
+        >
+          <span class="theme-icon">☾</span>
+          <span>Темна</span>
+        </button>
+      </div>
+
+      @if (error()) {
+        <p class="error">{{ error() }}</p>
+      }
+    </section>
+
+    <section class="settings-card">
+      <h2>Про застосунок</h2>
+
+      <div class="info-row">
+        <span>Назва</span>
+        <strong>NewsFeed</strong>
+      </div>
+
+      <div class="info-row">
+        <span>Версія</span>
+        <strong>1.0.0</strong>
+      </div>
+
+      <div class="info-row">
+        <span>Джерело даних</span>
+        <strong>NewsAPI</strong>
+      </div>
+
+      <div class="info-row">
+        <span>Технології</span>
+        <strong>Ionic + Angular</strong>
+      </div>
+
+      <p class="about-text">
+        Кросплатформний мобільний застосунок для
+        перегляду актуальних новин з різних джерел.
+      </p>
+    </section>
+  </main>
+</ion-content>
+
+<ion-footer class="ion-no-border">
+  <app-bottom-nav></app-bottom-nav>
+</ion-footer>

@@ -1,0 +1,143 @@
+
+ion-toolbar {
+  --background: #ffffff;
+  --color: #172b4d;
+  --min-height: 64px;
+}
+
+ion-content {
+  --background: #f4f6fa;
+  --color: #172b4d;
+}
+
+.search-container {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 20px 16px 40px;
+}
+
+h1 {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.7px;
+  margin: 8px 0 24px;
+}
+
+.search-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  input {
+    width: 100%;
+    min-width: 0;
+    padding: 13px;
+    background: #ffffff;
+    color: #172b4d;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    font-size: 14px;
+    outline-color: #2563eb;
+  }
+
+  ion-button {
+    --background: #2563eb;
+    --border-radius: 12px;
+    min-height: 44px;
+    margin: 0;
+    text-transform: none;
+  }
+}
+
+.suggestions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 16px 0 24px;
+
+  button {
+    background: #e5eaf2;
+    color: #475569;
+    padding: 9px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+}
+
+.results-count {
+  font-size: 13px;
+  color: #64748b;
+  margin-bottom: 16px;
+}
+
+.result-card {
+  display: flex;
+  gap: 12px;
+  padding: 12px;
+  margin-bottom: 14px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+
+  img {
+    width: 90px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 10px;
+    flex-shrink: 0;
+  }
+}
+
+.card-body {
+  flex: 1;
+  min-width: 0;
+
+  h2 {
+    font-size: 15px;
+    line-height: 1.5;
+    font-weight: 700;
+    margin: 8px 0;
+    overflow-wrap: anywhere;
+  }
+
+  ion-button {
+    --color: #2563eb;
+    --border-color: #2563eb;
+    --border-radius: 8px;
+    font-size: 11px;
+    text-transform: none;
+  }
+}
+
+.source {
+  font-size: 11px;
+  font-weight: 700;
+  color: #2563eb;
+}
+
+.date {
+  font-size: 11px;
+  color: #64748b;
+}
+
+.state-message {
+  text-align: center;
+  padding: 40px 12px;
+  color: #64748b;
+
+  h2 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #172b4d;
+  }
+
+  p {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  &.error {
+    color: #b91c1c;
+  }
+}

@@ -10,20 +10,20 @@
  */
 
 /* Core CSS required for Ionic components to work properly */
-@import "@ionic/angular/css/core.css";
+@import '@ionic/angular/css/core.css';
 
 /* Basic CSS for apps built with Ionic */
-@import "@ionic/angular/css/normalize.css";
-@import "@ionic/angular/css/structure.css";
-@import "@ionic/angular/css/typography.css";
-@import "@ionic/angular/css/display.css";
+@import '@ionic/angular/css/normalize.css';
+@import '@ionic/angular/css/structure.css';
+@import '@ionic/angular/css/typography.css';
+@import '@ionic/angular/css/display.css';
 
 /* Optional CSS utils that can be commented out */
-@import "@ionic/angular/css/padding.css";
-@import "@ionic/angular/css/float-elements.css";
-@import "@ionic/angular/css/text-alignment.css";
-@import "@ionic/angular/css/text-transformation.css";
-@import "@ionic/angular/css/flex-utils.css";
+@import '@ionic/angular/css/padding.css';
+@import '@ionic/angular/css/float-elements.css';
+@import '@ionic/angular/css/text-alignment.css';
+@import '@ionic/angular/css/text-transformation.css';
+@import '@ionic/angular/css/flex-utils.css';
 
 /**
  * Ionic Dark Mode
@@ -35,3 +35,41 @@
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
 @import '@ionic/angular/css/palettes/dark.system.css';
+
+
+
+:root {
+  --nf-background: var(--nf-background);
+  --nf-surface: #ffffff;
+  --nf-text: 	var(--nf-text);
+  --nf-muted: var(--nf-muted);
+  --nf-secondary: var(--nf-secondary);
+  --nf-border: var(--nf-border);
+  --nf-chip: var(--nf-chip);
+  --nf-accent: #2563eb;
+  --nf-accent-light: var(--nf-accent-light);
+  --nf-danger: var(--nf-danger);
+  --nf-danger-background: var(--nf-danger-background);
+
+  --ion-background-color: var(--nf-background);
+  --ion-text-color: var(--nf-text);
+  --ion-toolbar-background: var(--nf-surface);
+
+  color-scheme: light;
+}
+
+:root.news-dark {
+  --nf-background: #101827;
+  --nf-surface: #1e293b;
+  --nf-text: #f1f5f9;
+  --nf-muted: #94a3b8;
+  --nf-secondary: #cbd5e1;
+  --nf-border: var(--nf-secondary);
+  --nf-chip: #263449;
+  --nf-accent: #93c5fd;
+  --nf-accent-light: #243b53;
+  --nf-danger: #fca5a5;
+  --nf-danger-background: #451a1a;
+
+  color-scheme: dark;
+}

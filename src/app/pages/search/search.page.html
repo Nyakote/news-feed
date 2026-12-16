@@ -1,0 +1,106 @@
+
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-title>Пошук</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <main class="search-container">
+    <h1>Пошук новин</h1>
+
+    <form
+      class="search-form"
+      (submit)="$event.preventDefault(); search(query.value)"
+    >
+      <input
+        #query
+        type="search"
+        placeholder="Введіть ключове слово..."
+        aria-label="Пошук новин"
+        maxlength="100"
+        [disabled]="loading()"
+      />
+
+      <ion-button
+        type="submit"
+        [disabled]="loading()"
+      >
+        Знайти
+      </ion-button>
+    </form>
+
+    <div class="suggestions">
+      @for (term of ['Technology', 'Ukraine', 'Sport', 'Science']; track term) {
+        <button
+          [disabled]="loading()"
+          (click)="query.value = term; search(term)"
+        >
+          {{ term }}
+        </button>
+      }
+    </div>
+
+    @if (error()) {
+      <div class="state-message error">
+        {{ error() }}
+      </div>
+    } @else if (loading()) {
+      <div class="state-message">
+        <ion-spinner name="crescent"></ion-spinner>
+        <p>Шукаємо новини...</p>
+      </div>
+    } @else if (!searched()) {
+      <div class="state-message">
+        <h2>Знайдіть цікаві новини</h2>
+        <p>Введіть назву події або ключове слово.</p>
+      </div>
+    } @else if (articles().length === 0) {
+      <div class="state-message">
+        <h2>Нічого не знайдено</h2>
+        <p>Спробуйте інший пошуковий запит.</p>
+      </div>
+    } @else {
+      <p class="results-count">
+        Показано новин: {{ articles().length }}
+      </p>
+    }
+
+    @for (article of articles(); track $index) {
+      <article class="result-card">
+        @if (article.urlToImage) {
+          <img
+            [src]="article.urlToImage"
+            [alt]="article.title"
+            loading="lazy"
+            (error)="hideBrokenImage($event)"
+          />
+        }
+
+        <div class="card-body">
+          <span class="source">
+            {{ article.source.name }}
+          </span>
+
+          <h2>{{ article.title }}</h2>
+
+          <p class="date">
+            {{ article.publishedAt | date: 'dd.MM.yyyy HH:mm' }}
+          </p>
+
+          <ion-button
+            fill="outline"
+            size="small"
+            (click)="openArticle(article)"
+          >
+            Детальніше →
+          </ion-button>
+        </div>
+      </article>
+    }
+  </main>
+</ion-content>
+
+<ion-footer class="ion-no-border">
+  <app-bottom-nav></app-bottom-nav>
+</ion-footer>

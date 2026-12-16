@@ -1,0 +1,40 @@
+
+.bottom-nav {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: #ffffff;
+  border-top: 1px solid #e2e8f0;
+  padding: 8px 4px;
+  padding-bottom: max(8px, var(--ion-safe-area-bottom, 0px));
+}
+
+a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 7px 2px;
+  text-decoration: none;
+  color: #64748b;
+  font-size: 10px;
+  font-weight: 500;
+  border-radius: 12px;
+  transition: 0.2s;
+
+  svg {
+    width: 23px;
+    height: 23px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  &.active {
+    color: #2563eb;
+    background: #eff6ff;
+    font-weight: 700;
+  }
+}

@@ -1,0 +1,102 @@
+
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button
+        defaultHref="/home"
+        text="Назад"
+      ></ion-back-button>
+    </ion-buttons>
+
+    <ion-title>Новина</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <main class="article-container">
+    @if (article(); as news) {
+
+      @if (news.urlToImage) {
+        <img
+          class="article-image"
+          [src]="news.urlToImage"
+          [alt]="news.title"
+          (error)="hideBrokenImage($event)"
+        />
+      }
+
+      <div class="article-meta">
+        <span class="source">
+          {{ news.source.name }}
+        </span>
+
+        <span class="date">
+          {{ news.publishedAt | date: 'dd.MM.yyyy HH:mm' }}
+        </span>
+      </div>
+
+      <h1>{{ news.title }}</h1>
+
+      <div class="author">
+        Автор: {{ news.author || 'Не вказано' }}
+      </div>
+
+      @if (news.description) {
+        <p class="description">
+          {{ news.description }}
+        </p>
+      }
+
+      @if (news.content && news.content !== news.description) {
+        <div class="article-text">
+          <h2>Фрагмент статті</h2>
+          <p>{{ news.content }}</p>
+        </div>
+      }
+
+<ion-button
+  expand="block"
+  fill="outline"
+  class="favorite-button"
+  [disabled]="favoritesService.busy()"
+  (click)="toggleFavorite()"
+>
+  @if (isFavorite()) {
+    ★ Видалити з обраного
+  } @else {
+    ☆ Зберегти в обране
+  }
+</ion-button>
+
+      <div class="read-section">
+        <ion-button
+          expand="block"
+          (click)="openFullArticle()"
+        >
+          Читати повністю ↗
+        </ion-button>
+
+        <p>
+          Повний текст доступний на сайті першоджерела.
+        </p>
+      </div>
+
+      @if (error()) {
+        <div class="error-message">
+          {{ error() }}
+        </div>
+      }
+
+    } @else {
+      <div class="empty-state">
+        <h2>Новину не знайдено</h2>
+
+        <p>Поверніться до стрічки та виберіть статтю.</p>
+
+        <ion-button (click)="goHome()">
+          До головної
+        </ion-button>
+      </div>
+    }
+  </main>
+</ion-content>

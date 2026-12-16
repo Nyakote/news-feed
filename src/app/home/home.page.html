@@ -1,21 +1,114 @@
-<ion-header [translucent]="true">
+
+<ion-header class="ion-no-border">
   <ion-toolbar>
-    <ion-title> Blank </ion-title>
+    <ion-title>
+      <span class="logo">News<span>Feed</span></span>
+    </ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content>
+  <main class="feed">
+    <div class="intro">
+      <span class="eyebrow">БУДЬ У КУРСІ ПОДІЙ</span>
+      <h1>Останні новини</h1>
+      <p>Найважливіші події з різних джерел</p>
+    </div>
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>
-      Start with Ionic
-      <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a>
-    </p>
-  </div>
+    <div class="categories">
+      @for (category of categories; track category.id) {
+        <button
+          class="category"
+          [class.active]="selectedCategory() === category.id"
+          [disabled]="loading()"
+          (click)="selectCategory(category.id)"
+        >
+          {{ category.name }}
+        </button>
+      }
+    </div>
+
+    <div class="section-header">
+      <h2>Стрічка новин</h2>
+
+      <ion-button
+        fill="clear"
+        size="small"
+        [disabled]="loading()"
+        (click)="loadNews()"
+      >
+        Оновити
+      </ion-button>
+    </div>
+
+    @if (error()) {
+      <div class="state-message">
+        <h3>Виникла помилка</h3>
+        <p>{{ error() }}</p>
+
+        <ion-button (click)="loadNews()">
+          Спробувати ще раз
+        </ion-button>
+      </div>
+    }
+
+    @if (loading()) {
+      <div class="state-message">
+        <ion-spinner name="crescent"></ion-spinner>
+        <p>Завантаження новин...</p>
+      </div>
+    } @else if (!error() && articles().length === 0) {
+      <div class="state-message">
+        <h3>Новин не знайдено</h3>
+        <p>Спробуйте вибрати іншу категорію.</p>
+      </div>
+    }
+
+    @for (article of articles(); track $index) {
+      <article class="news-card">
+        @if (article.urlToImage) {
+          <img
+            class="news-image"
+            [src]="article.urlToImage"
+            [alt]="article.title"
+            loading="lazy"
+            (error)="hideBrokenImage($event)"
+          />
+        }
+
+        <div class="news-body">
+          <div class="news-meta">
+            <span class="source">
+              {{ article.source.name }}
+            </span>
+
+            <span>
+              {{ article.publishedAt | date: 'dd.MM.yyyy HH:mm' }}
+            </span>
+          </div>
+
+          <h2>{{ article.title }}</h2>
+
+          @if (article.description) {
+            <p>{{ article.description }}</p>
+          }
+
+          <ion-button
+            expand="block"
+            fill="outline"
+            (click)="openArticle(article)"
+          >
+            Детальніше →
+          </ion-button>
+
+          
+        </div>
+      </article>
+    }
+  </main>
 </ion-content>
+
+
+          <ion-footer class="ion-no-border">
+          <app-bottom-nav></app-bottom-nav>
+          </ion-footer>

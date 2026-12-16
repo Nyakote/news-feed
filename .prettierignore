@@ -3,3 +3,12 @@
 # Gradle's build output.
 android/
 ios/
+
+node_modules
+www
+dist
+android
+ios
+.angular
+coverage
+package-lock.json
